@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A five-minute SecureStart lab about what HTTPS protects and what a network observer can still see." />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <title>What HTTPS Hides | SecureStart</title>
+    <link rel="icon" href="assets/securestart-logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https-lab.css" />
+    <script src="https-lab.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="SecureStart home">
+        <img class="brand-mark" src="assets/securestart-logo.svg" alt="" />
+        <span>SecureStart</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html#assessment">Assessment</a>
+        <a href="index.html#resources">Resources</a>
+        <a href="https-lab.html" aria-current="page">HTTPS Lab</a>
+      </nav>
+      <a class="button button-small" href="index.html">Back to SecureStart</a>
+    </header>
+
+    <main class="lab-main">
+      <div class="lab-intro">
+        <p class="eyebrow">Interactive lab · 5 minutes</p>
+        <h1>What HTTPS Hides</h1>
+        <p>If a site uses HTTPS, what can someone watching the network still see?</p>
+      </div>
+
+      <noscript><p>Enable JavaScript to take the interactive lab.</p></noscript>
+      <div id="lab" hidden>
+        <ol class="lab-steps" aria-label="Lab progress">
+          <li aria-current="step">1. Guess</li>
+          <li>2. Reveal</li>
+          <li>3. Explain</li>
+        </ol>
+
+        <section id="guess" class="lab-grid" aria-labelledby="guess-title">
+          <aside class="lab-card lab-signup" aria-labelledby="signup-title">
+            <p class="lab-tag">Fictional signup</p>
+            <h2 id="signup-title">Robotics Club</h2>
+            <p class="lab-url">https://robotics.example/join</p>
+            <label for="sample-name">Name</label>
+            <input id="sample-name" value="Jamie Park" readonly autocomplete="off" />
+            <label for="sample-email">Email</label>
+            <input id="sample-email" type="email" value="jamie@example.com" readonly autocomplete="off" />
+            <p class="lab-muted">These example fields are read-only. The lab uses simulated traffic.</p>
+          </aside>
+
+          <div class="lab-card">
+            <h2 id="guess-title" tabindex="-1">Make your prediction</h2>
+            <p>Imagine this form has just been sent. A passive observer can watch the connection but has no access to the browser, server, or TLS keys. Sort each item from that observer’s perspective.</p>
+            <form id="predictions">
+              <div id="prediction-fields"></div>
+              <button class="button button-primary" type="submit">Reveal the trace</button>
+            </form>
+          </div>
+        </section>
+
+        <section id="reveal" class="lab-card" aria-labelledby="reveal-title" hidden>
+          <h2 id="reveal-title" tabindex="-1">See what crosses the network</h2>
+          <p id="prediction-score"></p>
+          <ul id="prediction-results" class="lab-results"></ul>
+
+          <figure class="lab-trace">
+            <figcaption>
+              <strong>Synthetic packet trace</strong>
+              <p class="lab-muted">Four example packets after the TLS handshake. Each row shows what a passive observer could record.</p>
+            </figcaption>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Time since start</th>
+                  <th scope="col">Direction</th>
+                  <th scope="col">Packet size</th>
+                  <th scope="col">Payload</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>0 ms</td><td>To site</td><td>612 B</td><td>Encrypted</td></tr>
+                <tr><td>24 ms</td><td>To site</td><td>284 B</td><td>Encrypted</td></tr>
+                <tr><td>79 ms</td><td>To browser</td><td>1,124 B</td><td>Encrypted</td></tr>
+                <tr><td>103 ms</td><td>To browser</td><td>358 B</td><td>Encrypted</td></tr>
+              </tbody>
+            </table>
+          </figure>
+
+          <div class="lab-callout">
+            <h3>Patterns can give clues</h3>
+            <p>A classifier could use the 24 ms gap between the first two packets and the larger reply as clues about the kind of activity. Several actions can produce similar patterns. The trace alone cannot identify Jamie’s name or email.</p>
+            <p>In my TLS research, I trained a classifier on website configuration and HTTP-header features gathered through direct connections. This lab applies the same idea of learning from observable features to a passive observer using packet sizes and timing.</p>
+          </div>
+          <button class="button button-primary" id="continue-to-explain" type="button">Try one more question</button>
+        </section>
+
+        <section id="explain" class="lab-card" aria-labelledby="explain-title" hidden>
+          <h2 id="explain-title" tabindex="-1">Explain it in a new situation</h2>
+          <form id="transfer">
+            <fieldset class="lab-transfer">
+              <legend>You submit a different club form after its site upgrades to post-quantum key establishment. Which statement is true for the same passive observer?</legend>
+              <label><input type="radio" name="transfer" value="visible" required /> The observer can still measure packet sizes and timing. The form fields are encrypted.</label>
+              <label><input type="radio" name="transfer" value="hidden" /> The update also hides the sizes and timing of every packet.</label>
+              <label><input type="radio" name="transfer" value="readable" /> The observer can now read the submitted form fields.</label>
+            </fieldset>
+            <button class="button button-primary" type="submit">Check my answer</button>
+          </form>
+
+          <div id="takeaway" class="lab-takeaway" hidden>
+            <h3 id="transfer-feedback" tabindex="-1"></h3>
+            <p>Think of what you would tell a club leader. HTTPS protects the name and email while they travel to the site. Someone watching the network can still measure the size and timing of the packets.</p>
+
+            <div class="lab-callout">
+              <h3>Why organizations are moving to post-quantum cryptography</h3>
+              <p>A future sufficiently powerful quantum computer could break widely used public-key algorithms. Organizations are moving to standards designed to resist quantum attacks because upgrades take time and some encrypted data must stay private for years.</p>
+              <p>Post-quantum migration changes how systems establish encryption keys and authenticate with digital signatures. An upgrade can change the size of handshake messages. Packet sizes and timing are still observable.</p>
+              <p>In their December 2026 joint statement, OpenAI and Anthropic said that their reported weaknesses in some existing cryptography leave NIST’s post-quantum standards unaffected and pose no immediate threat to the public. They supported accelerating migration. <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/" rel="external noreferrer">Joint statement</a></p>
+            </div>
+
+            <h3>Explore the tools</h3>
+            <ul class="lab-sources">
+              <li>Wireshark helps network troubleshooters and learners inspect packet captures. <a href="https://www.wireshark.org/docs/wsug_html_chunked/ChapterIntroduction.html" rel="external noreferrer">Wireshark user guide</a></li>
+              <li>NIST’s migration roadmap helps IT and security teams plan which algorithms to replace and when. <a href="https://csrc.nist.gov/pubs/ir/8547/final" rel="external noreferrer">NIST IR 8547</a></li>
+              <li>The TLS 1.3 standard describes what packet timing and length can reveal. <a href="https://www.rfc-editor.org/rfc/rfc8446.html#appendix-E.3" rel="external noreferrer">RFC 8446, Appendix E.3</a></li>
+            </ul>
+            <button class="button button-secondary" id="restart-lab" type="button">Restart lab</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

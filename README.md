@@ -28,9 +28,16 @@ SecureStart helps these groups understand their current readiness without asking
 - Saved local assessment history using browser storage
 - Downloadable Markdown report
 - Built-in resource templates for 2FA, access tracking, backups, and incident planning
+- Five-minute What HTTPS Hides lab using a fictional signup and a synthetic trace
 - Public scoring methodology and source mapping
 - Detailed privacy and data-use policy
 - Responsive cyberpunk/glitch visual design
+
+## What HTTPS Hides
+
+Open `https-lab.html` to predict what a passive network observer can see, compare your answers against a synthetic trace, and apply the idea to a post-quantum upgrade. The lab uses read-only sample form fields and keeps answers in the page for the current session.
+
+The [TLS Security Research project](https://github.com/SreehanAdigopula/TLS-Security-Research) inspired the lab's focus on observable features. That classifier uses TLS configuration and HTTP-header features from direct connections. This lab illustrates packet sizes and timing with fictional traffic.
 
 ## Risk Areas
 
