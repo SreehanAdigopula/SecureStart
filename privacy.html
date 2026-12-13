@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="SecureStart Privacy and Data Use Policy explaining local browser storage, report downloads, hosting metadata, user choices, and security limits."
+      content="SecureStart Privacy and Data Use Policy covering the readiness assessment, the What HTTPS Hides lab, browser storage, and hosting data."
     />
     <meta
       http-equiv="Content-Security-Policy"
@@ -39,17 +39,17 @@
           <p class="eyebrow">Privacy &amp; data use policy</p>
           <h1 id="pageTitle">Your answers stay local</h1>
           <p>
-            SecureStart is designed without accounts or a database for assessment answers. This policy explains what the app uses, where it stays, and what the hosting provider may process.
+            Learn how SecureStart handles assessment answers, lab responses, and website requests.
           </p>
           <div class="policy-meta">
             <span>Effective September 22, 2026</span>
-            <span>Last updated September 23, 2026</span>
+            <span>Last updated December 13, 2026</span>
           </div>
         </div>
         <aside class="policy-summary">
           <strong>Short version</strong>
           <p>
-            Assessment details are stored in your browser, not sent to a SecureStart database. Vercel still processes ordinary request information needed to deliver the website.
+            Saved assessments stay in your browser. HTTPS lab answers are used only for on-screen feedback. Vercel may process ordinary requests needed to serve either page.
           </p>
         </aside>
       </section>
@@ -60,6 +60,7 @@
           <a href="#data">Information used</a>
           <a href="#purpose">Why it is used</a>
           <a href="#storage">Local storage</a>
+          <a href="#https-lab">HTTPS lab and pilot</a>
           <a href="#hosting">Hosting data</a>
           <a href="#sharing">Sharing and sales</a>
           <a href="#choices">Your choices</a>
@@ -72,7 +73,7 @@
           <section id="scope">
             <h2>1. Scope</h2>
             <p>
-              This policy applies to the SecureStart website and its browser-based cybersecurity readiness assessment. SecureStart is an educational project for small organizations. It is not an account service, managed security service, professional audit, or compliance platform.
+              This policy applies to the SecureStart website, its browser-based cybersecurity readiness assessment, and its What HTTPS Hides lab. SecureStart is an educational project for small organizations. It is not an account service, managed security service, professional audit, or compliance platform.
             </p>
             <p>
               The policy describes the current static version of SecureStart. If the app later adds accounts, analytics, a database, website scanning, or another service, this policy must be updated before that feature is released.
@@ -81,7 +82,7 @@
 
           <section id="data">
             <h2>2. Information the app uses</h2>
-            <h3>Information you enter</h3>
+            <h3>Information you enter in the assessment</h3>
             <ul>
               <li>An organization name, nickname, or label.</li>
               <li>Organization type and approximate size.</li>
@@ -135,6 +136,19 @@
             <p>
               Downloaded Markdown reports are created locally in the browser. After download, the file is stored wherever your browser or device places downloads and is controlled by you.
             </p>
+
+            <section id="https-lab">
+              <h3>What HTTPS Hides lab and classroom pilot</h3>
+              <p>
+                The <a href="https-lab.html">What HTTPS Hides lab</a> uses a fictional name and email in read-only example fields. The packet trace is synthetic. The lab does not capture network traffic, accept packet uploads, or submit a signup form.
+              </p>
+              <p>
+                Your quiz choices and feedback stay on the current page. The lab does not send them to a server, write them to browser storage, or include them in assessment reports. Select <strong>Restart lab</strong> to clear your choices or reload the page to start over.
+              </p>
+              <p>
+                If you volunteer for a classroom pilot, the facilitator may record pre- and post-quiz scores, missed questions, and a brief comment outside SecureStart using a participant number. The pilot asks facilitators to leave names and contact details out of the records and use group totals and non-identifying summaries in the write-up. Ask the facilitator about any pilot notes they keep.
+              </p>
+            </section>
           </section>
 
           <section id="hosting">
@@ -143,7 +157,7 @@
               SecureStart is hosted on Vercel. When you visit the site, Vercel may process ordinary website-delivery and security information such as your IP address, approximate location derived from the IP address, browser and device details, requested pages, timestamps, request information, and service logs.
             </p>
             <p>
-              This technical information is separate from the assessment answers stored in localStorage. SecureStart does not include code that places those answers into page URLs or sends them to Vercel as form submissions.
+              Ordinary requests may show that you opened the assessment page or the lab. The app does not put assessment or lab answers in page URLs or send them to Vercel as form submissions.
             </p>
             <p>
               Vercel controls its own processing and retention of hosting information. Review <a href="https://vercel.com/legal/privacy-notice" rel="external noreferrer">Vercel's Privacy Notice</a> for its current practices.
@@ -154,7 +168,7 @@
               <li>SecureStart's current code does not set tracking cookies.</li>
               <li>SecureStart does not use a web-analytics package.</li>
               <li>SecureStart does not use advertising trackers or behavioral advertising.</li>
-              <li>SecureStart does not create user accounts or use account authentication.</li>
+              <li>SecureStart does not create user accounts. Protected previews may require Vercel sign-in, which Vercel handles.</li>
             </ul>
           </section>
 
@@ -164,7 +178,7 @@
               SecureStart does not sell assessment information. The current app does not transmit assessment answers to the project owner, advertisers, data brokers, or other organizations.
             </p>
             <p>
-              The methodology page links to NIST, CIS, FTC, ICANN, and OWASP guidance; this policy links to Vercel's privacy notice. If you follow an external link, that site receives the request and applies its own privacy policy. SecureStart uses a no-referrer policy intended to avoid sending the SecureStart page address in the browser's referrer header.
+              SecureStart links to external references, including Wireshark, the RFC Editor, NIST, and Vercel's privacy notice. The linked site receives a request if you open it and applies its own privacy policy. SecureStart uses a no-referrer policy intended to avoid sending the SecureStart page address in the browser's referrer header.
             </p>
           </section>
 
@@ -201,7 +215,7 @@
           <section id="children">
             <h2>9. Children's privacy</h2>
             <p>
-              SecureStart is designed for organizations and the people responsible for their security practices. It is not directed to children under 13 and does not knowingly request personal information from children. A school or youth organization should have an authorized adult complete the assessment and should use an organization label rather than a child's name.
+              SecureStart is designed for organizations and the people responsible for their security practices. The HTTPS lab is designed for student club leaders and other learners. It is not directed to children under 13 and does not knowingly request personal information from children. A school or youth organization should have an authorized adult complete the assessment and should use an organization label rather than a child's name.
             </p>
           </section>
 
@@ -218,7 +232,7 @@
               If SecureStart's data practices change, this page will be updated with a new effective date before the changed feature is released. Material changes should be described clearly rather than hidden in unrelated updates.
             </p>
             <p>
-              Send general project or policy questions to the person who shared SecureStart with you. The app has no in-app contact form, submitted rating system, or private project inbox. The feedback prompts do not collect or send your feedback. Do not send passwords, private assessment answers, payment details, or security incident details through an untrusted channel.
+              Send general project or policy questions to the person who shared SecureStart with you. The app has no in-app contact form, submitted rating system, or private project inbox. The feedback prompts do not collect or send your feedback. Any optional lab pilot takes place outside the app. Do not send passwords, private assessment answers, payment details, or security incident details through an untrusted channel.
             </p>
           </section>
         </article>
